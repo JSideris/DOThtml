@@ -1,5 +1,11 @@
 # dothtml-interfaces
 
+## 6.9.2
+
+### Patch Changes
+
+- 8f57080: Add ISC LICENSE file to all packages.
+
 ## 6.9.1
 
 ### Patch Changes
