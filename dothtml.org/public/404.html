@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>DOThtml</title>
+    <title>Page not found | DOThtml</title>
+    <meta name="robots" content="noindex">
     <script type="text/javascript">
       // Single Page Apps for GitHub Pages
       // https://github.com/rafgraph/spa-github-pages
-      // This script takes the current url and converts the path and query string
-      // into just a query string, and then redirects the browser to the new url
-      // with only a query string and hash fragment, e.g. http://www.foo.tld/one/two?a=b#c
-      // becomes http://www.foo.tld/?p=/one/two&q=a=b#c
-      // Note: this script should be placed in the 404.html file.
+      // Kept as a fallback so a browser that hits a path we have not
+      // prerendered can still be redirected into the SPA. GitHub Pages
+      // always serves this file with HTTP 404, which is what we want for
+      // unknown URLs.
       var pathSegmentsToKeep = 0;
 
       var l = window.location;
@@ -24,5 +24,9 @@
     </script>
   </head>
   <body>
+    <noscript>
+      <h1>Page not found</h1>
+      <p>The page you requested does not exist. <a href="/">Back to DOThtml</a>.</p>
+    </noscript>
   </body>
 </html>
