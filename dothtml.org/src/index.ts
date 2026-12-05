@@ -84,6 +84,9 @@ const routes = [
 	{ path: "/profiling", component: Profiling, title: "DOThtml Profiling" }
 ];
 
+const prerendered = document.getElementById("prerendered");
+if (prerendered) prerendered.remove();
+
 dot(document.body)
 	.mount(new AnimatedBackdrop())
 	.mount(new Navbar())

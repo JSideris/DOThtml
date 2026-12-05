@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dothtml.org/sitemap.xml
