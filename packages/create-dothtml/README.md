@@ -23,3 +23,7 @@ npm init dothtml <project-name> -- [options]
 
 - **Vite-powered**: Instant dev server and fast builds.
 - **DOThtml-friendly Linting**: By default, projects include an ESLint configuration that is specifically tuned to allow DOThtml's signature method chaining (disables `newline-per-chained-call`).
+
+## License
+
+ISC © 2018-2026 Joshua Sideris. See [LICENSE](LICENSE).

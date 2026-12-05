@@ -23,3 +23,7 @@ dot("body").h1("Hello DOThtml!");
 ```
 
 For more examples and comprehensive documentation, visit [dothtml.org](https://dothtml.org/).
+
+## License
+
+ISC © 2018-2026 Joshua Sideris. See [LICENSE](LICENSE).

@@ -105,3 +105,7 @@ npm run release
 ```
 
 Use this only as a fallback. Day-to-day publishes should go through GitHub Actions.
+
+## License
+
+ISC © 2018-2026 Joshua Sideris. See [LICENSE](LICENSE).
