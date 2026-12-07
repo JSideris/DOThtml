@@ -1,4 +1,6 @@
-[https://dothtml.org/](https://dothtml.org/) for documentation.
+# DOThtml
+
+**DOThtml** is a lightweight, reactive TypeScript UI framework for drop-in widgets and full web applications. It is stable and ready for production use.
 
 ## Start Here
 
@@ -8,24 +10,49 @@
 
 ## Quick Start
 
+### Via the official CLI (recommended)
+
+The fastest way to start a new project is with `create-dothtml`. It scaffolds a Vite app with Hot Module Replacement.
+
+```bash
+npm init dothtml my-app
+cd my-app
+npm install
+npm run dev
+```
+
+By default this scaffolds a TypeScript project. To use JavaScript instead:
+
+```bash
+npm init dothtml my-app -- --js
+```
+
+### Via npm
+
+```bash
+npm install dothtml
+```
+
+```typescript
+import { dot } from "dothtml";
+
+dot(document.body).h1("Hello DOThtml!");
+```
+
 ### Via CDN
-The fastest way to use DOThtml is via a CDN. Add this to your HTML:
+
+To try DOThtml without a build step, add this to your HTML:
 
 ```html
-<script src="https://unpkg.com/dothtml@latest/build_umd/dothtml.js"></script>
+<script src="https://unpkg.com/dothtml@latest/dist/index.global.js"></script>
 <script>
   dot("body").h1("Hello DOThtml!");
 </script>
 ```
 
-### Via NPM
-```bash
-npm install dothtml
-```
-
 ## The DOThtml Paradigm
 
-Most modern web frameworks are "all or nothing." DOThtml is different. It is a **UI Engine** designed to provide a component-based, reactive workflow to projects that have their own primary architecture. 
+Most modern web frameworks are "all or nothing." DOThtml is different. It is a **UI Engine** designed to provide a component-based, reactive workflow to projects that have their own primary architecture.
 
 Whether you are building a high-performance game, a browser extension, or modernizing a legacy enterprise app, DOThtml stays out of your way while giving you the power of modern web components. Of course, it also works perfectly as a full-scale framework for building entire web applications from scratch.
 
@@ -33,46 +60,21 @@ DOThtml bridges the feature gap with larger frameworks by providing built-in **V
 
 ## Performance
 
-DOThtml is engineered for high-performance applications. By bypassing the Virtual DOM and updating elements directly via Signals, it achieves superior performance at scale while maintaining a tiny footprint.
+DOThtml is engineered for high-performance applications. By bypassing the Virtual DOM and updating elements directly via Signals, it achieves strong performance at scale with a small footprint — 26.1 kB min + brotli.
 
-### Comparison (10,000 Rows)
+For measurements and comparisons, see the [full benchmark report](https://dothtml.org/docs/benchmarks).
 
-| Framework | Render Time | Bundle Size |
-| :--- | :--- | :--- |
-| **DOThtml (v6.0.7)** | **~660ms** | **22.4kB** |
-| React | ~1100ms | ~42kB |
-| Vue | ~680ms | ~33kB |
-| Svelte | ~900ms | ~2kB* |
+## Status
 
-*\*Svelte has a small runtime, but component code size grows significantly with application complexity.*
-
-For more details, see our [Full Benchmark Report](https://dothtml.org/#/docs/benchmarks).
-
-# Project Status
-
-This project is a work in progress with several phases: 
-
-1. Basic web building framework in JavaScript. ✅
-2. Provide some JQuery-like syntax and functionality. ✅
-3. Add routing and components. ✅
-4. Bridge the gap between DOThtml and modern frameworks, like Vue. ✅
-5. Lots of testing, tweaking, documentation. 🔲
-6. Take over the world. 🔲
+DOThtml is stable and ready for production use. The current major line is 6.x, which has been the supported release series since May 2026.
 
 Special thanks to [dosy](https://www.npmjs.com/~dosy) for giving me the module on NPM. Please check out ViewFinderJs - [a remote isolated browser with co-browsing](https://github.com/i5ik/ViewFinderJS).
 
-# Current Known Limitations
+## Style builder
 
-## CSS
-The Style builder is powerful and useful, but still not fully developed. Consider importing stylesheets separately if affected by any of the below limitations.
-- Pseudo selectors like :hover aren't supported by the style builder since there's no straightforward way to set them in JavaScript in a neat way that supports component isolation.
-- All length properties take a single value. Two and four argument lengths (for things like margin) are not yet supported. 
-- A lot of CSS properties don't enforce proper typing and will allow any string. This is a WIP and will naturally get better over time.
-- CSS @font-face is not yet supported in the style builder. Use `dot.useGlobalStyles()` or external stylesheets for custom fonts.
+The fluent style builder covers most CSS, including pseudo-classes via class selectors (for example `.class("card:hover", ...)`). Shorthand lengths can be written as CSS strings (`.padding("10px 20px")`) or with unit helpers that take multiple values (`.paddingPx(10, 20)`). A few CSS features — notably `@font-face` — are better served by a stylesheet or `dot.useGlobalStyles()`. See the [styling guide](https://dothtml.org/docs/styling) for details.
 
-- Support for header elements (including stylesheets) is planned.
-
-## 🚀 Release Process
+## Release Process
 
 DOThtml uses a monorepo structure and [Changesets](https://github.com/changesets/changesets) to keep `dothtml`, `dothtml-interfaces`, and `create-dothtml` on the same version. Version bumps are prepared locally. GitHub Actions publishes to npm via [trusted publishing](https://docs.npmjs.com/trusted-publishers/) (no OTP).
 

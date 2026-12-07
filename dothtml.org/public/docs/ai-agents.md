@@ -384,7 +384,7 @@ s.class("button", b => b
 Importing or linking external CSS files is a **valid and supported** approach, especially when:
 - Migrating existing applications with established stylesheets
 - Using CSS frameworks (Bootstrap, Tailwind, etc.) or template CSS
-- Working around style builder limitations (`:hover`, multi-arg lengths, `@font-face`, etc.)
+- Features the style builder does not cover well, such as `@font-face` (use a stylesheet or `dot.useGlobalStyles()`). Pseudo-classes like `:hover` work as class selectors (`.class("card:hover", ...)`), and shorthand lengths can be written as CSS strings or multi-argument unit helpers.
 
 ```javascript
 // Import in your app entry point

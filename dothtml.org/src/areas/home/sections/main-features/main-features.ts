@@ -1,9 +1,10 @@
 import { dot, DotComponent } from "dothtml";
+import { DOTHTML_COMPRESSED_SIZE } from "../../../../generated/size";
 
 @dot.component
 export default class MainFeatures extends DotComponent {
 	private features = [
-		{ title: "Zero Dependencies", description: "A ~20kb footprint that won't bloat your project.", icon: "📦" },
+		{ title: "Zero Dependencies", description: `A ${DOTHTML_COMPRESSED_SIZE} kB (min + brotli) footprint that won't bloat your project.`, icon: "📦" },
 		{ title: "Reactive State", description: "Data-driven updates that just work, with built-in batching.", icon: "⚡" },
 		{ title: "Subtree Theming", description: "Apply reactive styling logic across entire component subtrees without global pollution.", icon: "🎭" },
 		{ title: "Strongly Typed", description: "Built with TypeScript for maximum developer productivity.", icon: "📘" },

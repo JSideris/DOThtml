@@ -234,7 +234,7 @@ export default class PerformanceSection extends DotComponent {
 			// Size Comparison Module
 			dot.div({ class: "size-comparison-module", ref: this.moduleRef },
 				dot.div({ class: "size-comparison-grid" },
-					// DOThtml Stack (4 boxes ~ 20kB)
+					// DOThtml stack
 					dot.div({ class: "stack-group" },
 						dot.div({ class: "box-stack" },
 							dot.each(new Array(4).fill(0), (v, i) => dot.div({ 
@@ -244,10 +244,10 @@ export default class PerformanceSection extends DotComponent {
 						),
 						dot.div({ style: "text-align: center" },
 							dot.div({ class: "stack-label" }, "DOThtml"),
-							dot.div({ class: "stack-value" }, `${DOTHTML_COMPRESSED_SIZE} kB`)
+							dot.div({ class: "stack-value" }, `${DOTHTML_COMPRESSED_SIZE} kB min + brotli`)
 						)
 					),
-					// React Stack (9 boxes ~ 45kB)
+					// React stack (visual only; React sizes are often cited as min+gzip and are not like-for-like)
 					dot.div({ class: "stack-group" },
 						dot.div({ class: "box-stack" },
 							dot.each(new Array(9).fill(0), (v, i) => dot.div({ 
@@ -257,14 +257,14 @@ export default class PerformanceSection extends DotComponent {
 						),
 						dot.div({ style: "text-align: center" },
 							dot.div({ class: "stack-label" }, "React + DOM"),
-							dot.div({ class: "stack-value" }, "42.0 kB")
+							dot.div({ class: "stack-value" }, "~42 kB min + gzip")
 						)
 					)
 				),
-				dot.p({ class: "subtitle", style: "font-size: 16px" }, "While React requires a heavy runtime to manage its Virtual DOM, DOThtml's lean engine provides more power with less than half the weight.")
+				dot.p({ class: "subtitle", style: "font-size: 16px" }, `DOThtml's runtime is a fixed, compact engine — ${DOTHTML_COMPRESSED_SIZE} kB min + brotli — without a virtual DOM library sitting underneath it.`)
 			),
 			dot.div({ class: "cta-group" },
-				dot.a({ hRef: "#/docs/benchmarks", class: "btn-outline" }, "View Full Benchmarks")
+				dot.a({ hRef: "/docs/benchmarks", class: "btn-outline" }, "View Full Benchmarks")
 			)
 		);
 	}
