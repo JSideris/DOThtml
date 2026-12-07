@@ -1,4 +1,5 @@
 import { dot, DotComponent } from "dothtml";
+import { DOTHTML_COMPRESSED_SIZE } from "../../../../../generated/size";
 
 @dot.component
 export default class HeroFeaturesPart extends DotComponent {
@@ -11,7 +12,7 @@ export default class HeroFeaturesPart extends DotComponent {
 		{ 
 			title: "Nimble", 
 			icon: "🍃", 
-			description: "Zero core dependencies. ~18kb bundle size. Extremely modular and plays nicely with any project." 
+			description: `Zero core dependencies. ${DOTHTML_COMPRESSED_SIZE} kB min + brotli. Extremely modular and plays nicely with any project.` 
 		},
 		{ 
 			title: "Fun", 

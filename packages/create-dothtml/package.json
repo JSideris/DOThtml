@@ -34,7 +34,8 @@
     "web",
     "cli",
     "create-dothtml",
-    "vite"
+    "vite",
+    "typescript"
   ],
   "author": "Joshua Sideris",
   "license": "ISC",

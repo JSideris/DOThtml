@@ -36,6 +36,8 @@ export default class HeroSection extends DotComponent {
 			.fontWeight(600)
 			.cursor("pointer")
 			.transition("all 0.2s")
+			.textDecoration("none")
+			.display("inline-block")
 		).class("btn-primary", p => p
 			.backgroundColor(s.v("primary"))
 			.color("#000")
@@ -66,7 +68,7 @@ export default class HeroSection extends DotComponent {
 				dot.div({ class: "quickstart-pane" }, dot.mount(new QuickStartPart()))
 			),
 			dot.div({ class: "hero-actions" },
-				dot.button({ class: "btn btn-primary", onClick: () => window.location.hash = "#/docs/quick-start" }, "Get Started"),
+				dot.a({ class: "btn btn-primary", hRef: "/docs/quick-start" }, "Get Started"),
 				dot.button({ class: "btn btn-secondary", onClick: () => window.open("https://github.com/JSideris/DOThtml", "_blank") }, "GitHub")
 			),
 			dot.div({ class: "features-pane" }, dot.mount(new HeroFeaturesPart()))

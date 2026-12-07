@@ -92,13 +92,9 @@ External CSS is particularly useful for:
 
 - **Migrating existing applications**: Keep your current stylesheets while gradually adopting DOThtml components
 - **Greenfield apps with existing CSS**: When your project starts with a template or CSS framework (Bootstrap, Tailwind, etc.)
-- **Working around builder limitations**: For CSS features not yet supported by the style builder, such as:
-  - Pseudo-selectors like `:hover`, `:focus`, `:nth-child()`
-  - Multi-argument length properties (e.g., `margin: 10px 20px`)
-  - `@font-face` declarations for custom fonts
-  - Complex selectors and combinators
+- **Working around builder limitations**: For CSS features that are awkward or not yet supported in the style builder, such as `@font-face` and some complex selectors.
 
-For a complete list of current builder limitations, see the [CSS limitations section](../readme.md#css) in the root readme.
+Pseudo-classes like `:hover` and `:focus` work in `stylize()` as class selectors, for example `.class("card:hover", ...)`. Shorthand lengths can be passed as a CSS string (`.padding("10px 20px")`) or via unit helpers that take multiple values (`.paddingPx(10, 20)`). For `@font-face` and other at-rules the builder does not cover, use a stylesheet or `dot.useGlobalStyles()`.
 
 ### How to Use External Stylesheets
 

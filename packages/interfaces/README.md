@@ -1,7 +1,9 @@
-
 # DOThtml Interfaces
 
-DOThtml interfaces allows DOThtml to be used in projects requiring dependency injection!
+TypeScript interfaces for [DOThtml](https://dothtml.org/). This package lets DOThtml be used in projects that need dependency injection.
+
+**Documentation:** [https://dothtml.org/](https://dothtml.org/)  
+**AI Agent Guide:** [https://dothtml.org/docs/ai-agents.md](https://dothtml.org/docs/ai-agents.md)
 
 ## License
 

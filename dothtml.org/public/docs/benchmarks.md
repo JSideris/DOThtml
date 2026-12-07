@@ -1,4 +1,4 @@
-# Benchmarks (v6.8.0)
+# Benchmarks (v6.9.2)
 
 Performance in web frameworks is rarely about a single number; it is a reflection of architectural priorities and trade-offs. The following benchmarks compare DOThtml's runtime-driven reactivity against the industry's leading frameworks.
 
@@ -23,12 +23,9 @@ The following benchmarks measure the median time (in milliseconds) required to p
 
 ## Bundle Size (Minified + Brotli)
 
-DOThtml is designed to be lightweight, ensuring fast load times and minimal resource consumption.
+DOThtml's production bundle is **26.1 kB** (min + brotli). It is a fixed-size runtime: the engine size does not grow with the number of components.
 
-- **DOThtml**: **26.2 kB**
-- **React + ReactDOM**: ~42 kB
-- **Vue**: ~33 kB
-- **Svelte**: ~2 kB (runtime only, grows with component count)
+Svelte's compiled runtime starts much smaller (often cited around ~2 kB) but grows with component count. React and Vue ship larger runtimes; sizes commonly cited for those libraries (~42 kB and ~33 kB) are typically min + gzip and are not directly comparable to the min + brotli figure above.
 
 ## Interpreting the Results
 
@@ -54,7 +51,7 @@ Every framework is designed with a specific set of values. Understanding these p
 | :--- | :--- | :--- | :--- | :--- |
 | **Philosophy** | **Reactivity Magic**. Values a fluent, code-first API and granular reactivity over raw creation speed. | **Zero-Runtime Compiler**. Shifts work to the build step for minimal overhead. | **Functional UI**. Prioritizes a predictable, functional model (UI as a function of state). | **Balanced & Progressive**. Aims for a middle ground between functional and performance-optimized. |
 | **Reactivity** | Granular Signals. Updates only what changes, bypassing tree diffs. | Compiled-in. The compiler knows exactly what to update at build time. | Top-down VDOM. Re-renders components and diffs the tree. | Proxy-based VDOM. Tracks dependencies for component-level re-renders. |
-| **Bundle & Runtime** | **26.2 kB Runtime**. A fixed-size engine that manages all components and reactivity. | **~2 kB (Compiled)**. Minimal initial overhead, though code grows with component count. | **~42 kB Runtime**. A robust engine supporting a vast ecosystem and complex state. | **~33 kB Runtime**. A feature-rich engine balancing power and footprint. |
+| **Bundle & Runtime** | **26.1 kB (min + brotli)**. A fixed-size engine that manages all components and reactivity. | **Small compiled runtime**. Minimal initial overhead (~2 kB is often cited), though code grows with component count. | **Larger runtime**. A robust engine supporting a vast ecosystem and complex state (often cited around ~42 kB min + gzip). | **Larger runtime**. A feature-rich engine balancing power and footprint (often cited around ~33 kB min + gzip). |
 | **Focus** | **Updates & Styling**. Optimized for the lifecycle of an app, not just the first render. | **Initial Render & Size**. Optimized for fast startup and minimal bundle overhead. | **Predictability**. Optimized for developer experience and large-scale state management. | **Ease of Use**. Optimized for a balance of speed and a gentle learning curve. |
 
 ### Framework Characteristics
